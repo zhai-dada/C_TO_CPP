@@ -7,6 +7,11 @@ function(_lesson_common target source)
     message(FATAL_ERROR "target 重复定义: ${target}")
   endif()
   add_executable(${target} "${source}")
+  # 可执行文件放回对应课程目录，便于 README 中的路径写成 build/<stage>/<lesson>/
+  get_filename_component(_src_dir "${source}" DIRECTORY)
+  file(RELATIVE_PATH _rel "${PROJECT_SOURCE_DIR}" "${_src_dir}")
+  set_target_properties(${target} PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/${_rel}")
   target_compile_features(${target} PRIVATE cxx_std_17)
   target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/include")
   # 分语言加警告选项，CUDA 文件走 nvcc，C++ 文件走 g++

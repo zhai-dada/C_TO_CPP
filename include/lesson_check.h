@@ -56,7 +56,7 @@ inline void check_near(const char* file, int line, const char* expr, double a,
     return;
   }
   std::ostringstream os;
-  os << "实际 " << a << "，期望 " << b << "（容差 " << eps << '）';
+  os << "实际 " << a << "，期望 " << b << "（容差 " << eps << "）";
   fail(file, line, expr, os.str());
 }
 
