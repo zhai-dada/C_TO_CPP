@@ -1,0 +1,29 @@
+# 构建产物
+build/
+build-*/
+cmake-build-*/
+compile_commands.json
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+*.cubin
+*.fatbin
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+*.swp
+.DS_Store
+__pycache__/
+*.pyc
+
+# 模型权重 / 大数据（不入库）
+*.gguf
+*.bin
+*.pt
+*.pth
+*.onnx
+models/
