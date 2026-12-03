@@ -74,7 +74,7 @@ if(CUDA_AVAILABLE)
   add_cuda_lesson(stage5_cuda/lesson21_kernel_threads s5_21_kernel)
   add_cuda_lesson(stage5_cuda/lesson22_vector_add     s5_22_vecadd)
   add_cuda_lesson(stage5_cuda/lesson23_shared_reduction s5_23_reduce)
-  add_cuda_lesson(stage5_cuda/lesson24_streams_cublas s5_24_stream)
+  add_cuda_lesson(stage5_cuda/lesson24_streams_cublas s5_24_stream CUDA::cublas)
 endif()
 
 # ---------------- Stage 6：小模型 Agent ----------------

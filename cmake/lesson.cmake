@@ -60,7 +60,7 @@ function(add_cuda_lesson dir prefix)
       set_target_properties(${prefix}_${kind} PROPERTIES
         CUDA_STANDARD 17
         CUDA_STANDARD_REQUIRED ON)
-      target_link_libraries(${prefix}_${kind} PRIVATE CUDA::cudart)
+      target_link_libraries(${prefix}_${kind} PRIVATE CUDA::cudart ${ARGN})
       if(kind STREQUAL "demo" OR kind STREQUAL "solution")
         list(APPEND _registered "${kind}")
       endif()
