@@ -35,10 +35,9 @@ __global__ void vector_add(const float* a, const float* b, float* c, int n) {
 std::vector<float> cublas_matvec(const std::vector<float>& A, int rows,
                                  int cols, const std::vector<float>& x) {
   (void)A;
-  (void)rows;
   (void)cols;
   (void)x;
-  return {};
+  return std::vector<float>(static_cast<std::size_t>(rows), 0.0f);
 }
 
 // TODO 2：两条 stream 各算一半，event 计时，结果写入 out

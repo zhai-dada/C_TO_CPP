@@ -7,27 +7,23 @@
 // TODO 1：矩阵乘法
 capstone::Tensor matmul_exercise(const capstone::Tensor& a,
                                  const capstone::Tensor& b) {
-  (void)a;
-  (void)b;
-  return {};
+  return capstone::Tensor(a.rows, b.cols);
 }
 
 // TODO 2：ReLU
 capstone::Tensor relu_exercise(const capstone::Tensor& x) {
-  (void)x;
-  return {};
+  return x;
 }
 
 // TODO 3：softmax
 std::vector<float> softmax_exercise(const std::vector<float>& x) {
-  (void)x;
-  return {};
+  return std::vector<float>(x.size(), 0.0f);
 }
 
 // TODO 4：构造 Mlp 并前向
 std::vector<float> mlp_forward(const std::vector<float>& input) {
   (void)input;
-  return {};
+  return std::vector<float>(2, 0.0f);
 }
 
 int main() {

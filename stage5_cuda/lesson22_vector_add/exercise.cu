@@ -25,9 +25,8 @@ __global__ void vector_add(const float* a, const float* b, float* c, int n) {
 // TODO 2：分配显存、拷贝、启动 kernel、回拷、释放
 std::vector<float> add_vectors(const std::vector<float>& a,
                                const std::vector<float>& b) {
-  (void)a;
   (void)b;
-  return {};
+  return std::vector<float>(a.size(), 0.0f);
 }
 
 int main() {

@@ -12,7 +12,7 @@ extern "C" int cuda_mlp_forward(const float* input, int n, float* out);
 // TODO 1：USE_CUDA 时调 cuda_mlp_forward，否则回退 capstone::Mlp
 std::vector<float> mlp_backend_forward(const std::vector<float>& input) {
   (void)input;
-  return {};
+  return std::vector<float>(2, 0.0f);
 }
 
 // TODO 2：解析四个浮点，返回 "p0=..., p1=..."
