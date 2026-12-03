@@ -16,6 +16,7 @@ message(STATUS "C++ 编译器: ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VER
 
 include(CTest)
 enable_testing()
+find_package(Threads REQUIRED)
 include(cmake/lesson.cmake)
 
 # ---------------- CUDA 检测 ----------------

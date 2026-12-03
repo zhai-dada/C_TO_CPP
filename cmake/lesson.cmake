@@ -14,6 +14,7 @@ function(_lesson_common target source)
     RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/${_rel}")
   target_compile_features(${target} PRIVATE cxx_std_17)
   target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/include")
+  target_link_libraries(${target} PRIVATE Threads::Threads)
   # 分语言加警告选项，CUDA 文件走 nvcc，C++ 文件走 g++
   target_compile_options(${target} PRIVATE
     $<$<COMPILE_LANGUAGE:CXX>:-Wall>
